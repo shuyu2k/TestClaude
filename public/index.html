@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secondhand Market</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Secondhand Market</h1>
+    <p>Buy and sell pre-loved items</p>
+  </header>
+
+  <main>
+    <section class="form-section">
+      <h2>List a new item</h2>
+      <form id="item-form" enctype="multipart/form-data">
+        <label>
+          Photo
+          <input type="file" name="image" accept="image/*" required />
+        </label>
+        <label>
+          Description
+          <textarea name="description" rows="3" placeholder="What are you selling?" required></textarea>
+        </label>
+        <label>
+          Price ($)
+          <input type="number" name="price" min="0" step="0.01" placeholder="0.00" required />
+        </label>
+        <button type="submit">List item</button>
+        <p id="form-msg" class="msg"></p>
+      </form>
+    </section>
+
+    <section class="listings-section">
+      <h2>Items for sale</h2>
+      <div id="listings" class="listings"></div>
+      <p id="empty-msg" class="msg" hidden>No items listed yet. Be the first!</p>
+    </section>
+  </main>
+
+  <script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+* { box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+header {
+  background: #1d1d1f;
+  color: #fff;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+header h1 { margin: 0 0 0.25rem; }
+header p { margin: 0; color: #aaa; }
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 800px) {
+  main { grid-template-columns: 320px 1fr; align-items: start; }
+}
+
+section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+h2 { margin-top: 0; }
+
+form { display: flex; flex-direction: column; gap: 1rem; }
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+input[type="file"], input[type="number"], textarea {
+  padding: 0.6rem;
+  border: 1px solid #d2d2d7;
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+
+textarea { resize: vertical; }
+
+button {
+  background: #0071e3;
+  color: #fff;
+  border: 0;
+  padding: 0.7rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover { background: #0058b8; }
+button:disabled { background: #999; cursor: not-allowed; }
+
+.msg { margin: 0; font-size: 0.9rem; min-height: 1.2em; }
+.msg.error { color: #c00; }
+.msg.success { color: #0a7d2c; }
+
+.listings {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  border: 1px solid #eee;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #eee;
+}
+
+.card-body { padding: 0.75rem; display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
+.card .price { font-weight: 700; font-size: 1.1rem; color: #0071e3; }
+.card .desc { font-size: 0.9rem; color: #333; flex: 1; }
+
+.card .delete {
+  background: transparent;
+  color: #c00;
+  border: 1px solid #c00;
+  padding: 0.35rem;
+  font-size: 0.8rem;
+  border-radius: 6px;
+}
+
+.card .delete:hover { background: #c00; color: #fff; }
